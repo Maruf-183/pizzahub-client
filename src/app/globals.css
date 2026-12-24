@@ -128,3 +128,35 @@
     @apply font-sans;
   }
 }
+:root {
+  --background: #fff7ea;
+  --foreground: #2a1b14;
+  --card: #ffffff;
+  --card-foreground: #2a1b14;
+  --primary: #c8321e;
+  --primary-foreground: #ffffff;
+  --accent: #fdead2;
+  --accent-foreground: #2a1b14;
+  --muted: #f8ecda;
+  --muted-foreground: #6f5a4e;
+  --border: #eadbc4;
+  --ring: #f28c28;
+}
+
+.dark {
+  --background: #1a110d;
+  --foreground: #fff1de;
+  --card: #261a14;
+  --card-foreground: #fff1de;
+  --primary: #e2503a;
+  --accent: #3a281d;
+  --accent-foreground: #fff1de;
+  --muted: #2f211a;
+  --muted-foreground: #cbb6a6;
+  --border: #43312a;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-fraunces);
+}
