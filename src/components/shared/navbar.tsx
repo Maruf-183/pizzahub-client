@@ -4,18 +4,23 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, Pizza, X } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
 import { btnPrimary } from "@/lib/styles";
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/menu", label: "Browse Menu" },
-  { href: "/sign-in", label: "Sign In" },
-];
+import { ProfileMenu } from "./profile-menu";
 
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const { data, isPending } = authClient.useSession();
+  const user = data?.user;
+
+  const links = [
+    { href: "/", label: "Home" },
+    { href: "/menu", label: "Browse Menu" },
+    ...(user ? [{ href: "/dashboard", label: "Dashboard" }] : []),
+    ...(!user && !isPending ? [{ href: "/sign-in", label: "Sign In" }] : []),
+  ];
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
@@ -33,7 +38,8 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Link href="/sign-up" onClick={close} className={btnPrimary}>Sign Up</Link>
+          {user && <ProfileMenu name={user.name} image={user.image} />}
+          {!user && !isPending && <Link href="/sign-up" onClick={close} className={btnPrimary}>Sign Up</Link>}
         </div>
       </nav>
     </header>
