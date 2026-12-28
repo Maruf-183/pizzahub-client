@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="700" fill="#5a1d10"/>
+  <g id="pizza" transform="translate(150 560) rotate(15)">
+    <circle r="260" fill="#d98a3d"/>
+    <circle r="228" fill="#c8321e"/>
+    <circle r="214" fill="#f6c453"/>
+    <g fill="#b92d1b">
+      <circle cx="-100" cy="-80" r="38"/>
+      <circle cx="70" cy="-120" r="38"/>
+      <circle cx="120" cy="40" r="38"/>
+      <circle cx="-30" cy="30" r="38"/>
+      <circle cx="-110" cy="100" r="38"/>
+      <circle cx="40" cy="140" r="38"/>
+    </g>
+  </g>
+  <use href="#pizza" transform="translate(1300 -400)"/>
+</svg>
