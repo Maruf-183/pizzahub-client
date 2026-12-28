@@ -46,7 +46,7 @@ function InfoCards({ data }: { data: string[][] }) {
 export default function HomePage() {
   return (
     <>
-      <section className="bg-[linear-gradient(rgba(30,12,6,.65),rgba(30,12,6,.65)),url('/hero.jpg')] bg-cover bg-center px-4 py-32 text-center text-white">
+      <section className="bg-[linear-gradient(rgba(30,12,6,.65),rgba(30,12,6,.65)),url('/hero.svg')] bg-cover bg-center px-4 py-32 text-center text-white">
         <Reveal>
           <h1 className="mx-auto max-w-3xl font-heading text-4xl font-bold md:text-6xl">Hot &amp; Fresh Pizza Delivered to Your Door</h1>
           <p className="mx-auto mt-4 max-w-xl">Discover local pizza shops and order your favourites.</p>
