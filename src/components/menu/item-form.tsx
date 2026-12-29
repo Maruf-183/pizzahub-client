@@ -6,14 +6,16 @@ import { Input } from "@/components/ui/input";
 import { api } from "@/lib/api";
 import { CATEGORIES, type MenuItem } from "@/lib/menu";
 import { btnPrimary } from "@/lib/styles";
+import { drawPizza } from "@/lib/sample-pizza";
 
 export function ItemForm({ item, onSaved }: { item?: MenuItem; onSaved: () => void }) {
   const [pending, setPending] = useState(false);
 
-  async function addSamplePhoto() {
-    const response = await fetch("/api/photo", { method: "POST" });
-    if (!response.ok) return void toast.error("Could not get a photo, try again");
-    const blob = await response.blob();
+    async function addSamplePhoto() {
+    const remote = await fetch("/api/photo", { method: "POST" })
+      .then((response) => (response.ok ? response.blob() : null))
+      .catch(() => null);
+    const blob = remote && remote.size <= 1024 * 1024 ? remote : await drawPizza();
     const transfer = new DataTransfer();
     transfer.items.add(new File([blob], "pizza.jpg", { type: blob.type }));
     (document.getElementById("images") as HTMLInputElement).files = transfer.files;
