@@ -1,7 +1,10 @@
+import { Pizza } from "lucide-react";
+
 export default function Loading() {
   return (
-    <div className="flex justify-center py-32" role="status" aria-label="Loading">
-      <div className="size-10 animate-spin rounded-full border-4 border-muted border-t-primary" />
+    <div role="status" className="flex flex-col items-center gap-3 py-32 text-primary">
+      <Pizza className="size-12 animate-spin [animation-duration:1.2s]" />
+      <p className="animate-pulse text-sm font-medium">Warming up the oven...</p>
     </div>
   );
 }
