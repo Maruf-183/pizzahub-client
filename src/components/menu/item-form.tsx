@@ -9,7 +9,8 @@ import { btnPrimary } from "@/lib/styles";
 
 export function ItemForm({ item, onSaved }: { item?: MenuItem; onSaved: () => void }) {
   const [pending, setPending] = useState(false);
-    async function useSamplePhoto() {
+
+  async function addSamplePhoto() {
     const response = await fetch("/api/photo", { method: "POST" });
     if (!response.ok) return void toast.error("Could not get a photo, try again");
     const blob = await response.blob();
@@ -18,6 +19,7 @@ export function ItemForm({ item, onSaved }: { item?: MenuItem; onSaved: () => vo
     (document.getElementById("images") as HTMLInputElement).files = transfer.files;
     toast.success("Sample photo selected");
   }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const body = new FormData(event.currentTarget);
@@ -49,11 +51,16 @@ export function ItemForm({ item, onSaved }: { item?: MenuItem; onSaved: () => vo
       <Input name="location" defaultValue={item?.location} placeholder="Area / City" aria-label="Location" required />
       <label className="block text-sm">
         Images (JPG, PNG, WEBP){item && " - leave empty to keep current ones"}
-        <Input id="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required={!item} className="mt-1" />
+        <Input id="images" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required={!item} className="mt-1" />
       </label>
-      <button type="button" onClick={useSamplePhoto} className="rounded-full border px-4 py-2 text-sm font-semibold hover:bg-accent">
-        Use sample photo
-      </button>
+      <div className="flex flex-wrap gap-3">
+        <button type="button" onClick={addSamplePhoto} className="rounded-full border px-4 py-2 text-sm font-semibold hover:bg-accent">
+          Use sample photo
+        </button>
+        <button type="submit" disabled={pending} className={`disabled:opacity-60 ${btnPrimary}`}>
+          {pending ? "Saving..." : item ? "Update Item" : "Add Item"}
+        </button>
+      </div>
     </form>
   );
 }
