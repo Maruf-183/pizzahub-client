@@ -12,7 +12,7 @@ export function ItemForm({ item, onSaved }: { item?: MenuItem; onSaved: () => vo
   const [pending, setPending] = useState(false);
 
     async function addSamplePhoto() {
-    const remote = await fetch("/api/photo", { method: "POST" })
+       const remote = await fetch("/api/photo", { method: "POST", signal: AbortSignal.timeout(5000) })
       .then((response) => (response.ok ? response.blob() : null))
       .catch(() => null);
     const blob = remote && remote.size <= 1024 * 1024 ? remote : await drawPizza();
