@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   async rewrites() {
-    return [{ source: "/backend/:path*", destination: `${process.env.API_URL}/api/:path*` }];
+    const apiUrl = process.env.API_URL?.replace(/\/+$/, "");
+    return [{ source: "/backend/:path*", destination: `${apiUrl}/api/:path*` }];
   },
   cacheComponents: true,
   partialPrefetching: true,
