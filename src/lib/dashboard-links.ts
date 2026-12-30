@@ -10,6 +10,7 @@ export const dashboardLinks = {
     ["/dashboard/vendor/items", "My Menu Items"],
     ["/dashboard/vendor/items/new", "Add Menu Item"],
     ["/dashboard/vendor/orders", "Customer Orders"],
+    ["/dashboard/vendor/subscription", "Subscription"],
     ["/dashboard/profile", "Profile Settings"],
   ],
   customer: [
