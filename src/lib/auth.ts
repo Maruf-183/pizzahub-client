@@ -3,10 +3,9 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { jwt } from "better-auth/plugins";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
-import { MongoClient } from "mongodb";
+import { client, db } from "./mongo";
 
-const client = new MongoClient(process.env.MONGODB_URI!);
-export const db = client.db("pizzahub");
+export { db };
 
 const PUBLIC_ROLES = ["customer", "vendor"];
 
