@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { OrderForm } from "@/components/orders/order-form";
 import { api } from "@/lib/api";
 import { btnPrimary } from "@/lib/styles";
 import type { PublicItem } from "./menu-card";
@@ -48,7 +49,7 @@ export function ItemDetails({ id }: { id: string }) {
           {item.premium && <span className="ml-2 rounded-full bg-accent px-3 py-1 text-xs">Premium</span>}
         </p>
         <p className="text-2xl font-bold text-primary">BDT {item.price}</p>
-        <p className="leading-relaxed">{item.description}</p>
+        <p className="leading-relaxed">{item.description}</p><OrderForm itemId={item._id} />
       </div>
     </div>
   );
