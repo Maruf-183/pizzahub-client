@@ -1,11 +1,12 @@
-import { Guard } from "@/components/dashboard/guard";
-import { OrderList } from "@/components/orders/order-list";
+import { Shell } from "@/components/dashboard/shell";
 
-export default function Page() {
-  return (
-    <Guard role="vendor">
-      <h1 className="mb-6 font-heading text-3xl font-bold">Customer Orders</h1>
-      <OrderList role="vendor" />
-    </Guard>
-  );
+const links = [
+  ["/dashboard/vendor", "Overview"],
+  ["/dashboard/vendor/items", "My Menu Items"],
+  ["/dashboard/vendor/items/new", "Add Menu Item"],
+  ["/dashboard/vendor/orders", "Customer Orders"],
+];
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <Shell links={links}>{children}</Shell>;
 }
