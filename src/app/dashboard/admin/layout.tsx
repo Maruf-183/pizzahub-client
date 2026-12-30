@@ -1,10 +1,6 @@
 import { Shell } from "@/components/dashboard/shell";
-
-const links = [
-  ["/dashboard/admin", "Overview"],
-  ["/dashboard/admin/items", "Manage Menu Items"],
-];
+import { dashboardLinks } from "@/lib/dashboard-links";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <Shell links={links}>{children}</Shell>;
+  return <Shell links={dashboardLinks.admin}>{children}</Shell>;
 }
