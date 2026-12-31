@@ -75,7 +75,7 @@ export function OrderList({ role }: { role: "customer" | "vendor" }) {
             {role === "vendor" && order.message && <p>Message: {order.message}</p>}
             {openId === order._id && (
               <div className="pt-2">
-                {order.message && <p>Message: {order.message}</p>}
+                {role === "customer" && order.message && <p>Message: {order.message}</p>}
                 <ol className="mt-2 border-l-2 border-primary pl-4">
                   {order.statusHistory.map((step) => (
                     <li key={step.at} className="capitalize">{step.status} - {new Date(step.at).toLocaleString()}</li>

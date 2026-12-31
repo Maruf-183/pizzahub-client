@@ -40,7 +40,7 @@ export function Navbar() {
             </Link>
           ))}
           <ThemeToggle />
-          {user && <ProfileMenu name={user.name} image={user.image} />}
+          {user && <ProfileMenu name={user.name} image={user.image} admin={user.role === "admin"} />}
           {!user && !isPending && <Link href="/sign-up" onClick={close} className={btnPrimary}>Sign Up</Link>}
         </div>
       </nav>

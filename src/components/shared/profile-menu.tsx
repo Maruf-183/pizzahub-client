@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { authClient } from "@/lib/auth-client";
 
-export function ProfileMenu({ name, image }: { name: string; image?: string | null }) {
+export function ProfileMenu({ name, image, admin }: { name: string; image?: string | null; admin?: boolean }) {
   const router = useRouter();
 
   async function logout() {
@@ -24,7 +24,7 @@ export function ProfileMenu({ name, image }: { name: string; image?: string | nu
         <DropdownMenuGroup>
           <DropdownMenuLabel>{name}</DropdownMenuLabel>
           <DropdownMenuItem onClick={() => router.push("/dashboard")}>Dashboard</DropdownMenuItem>
-          <DropdownMenuItem onClick={() => router.push("/dashboard/profile")}>Profile Settings</DropdownMenuItem>
+          {!admin && <DropdownMenuItem onClick={() => router.push("/dashboard/profile")}>Profile Settings</DropdownMenuItem>}
           <DropdownMenuItem onClick={logout}>Logout</DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>
