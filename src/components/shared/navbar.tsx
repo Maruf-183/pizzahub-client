@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Menu, Pizza, X } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { btnPrimary } from "@/lib/styles";
+import { ThemeToggle } from "./theme-toggle";
 import { ProfileMenu } from "./profile-menu";
 
 export function Navbar() {
@@ -38,6 +39,7 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
+          <ThemeToggle />
           {user && <ProfileMenu name={user.name} image={user.image} />}
           {!user && !isPending && <Link href="/sign-up" onClick={close} className={btnPrimary}>Sign Up</Link>}
         </div>

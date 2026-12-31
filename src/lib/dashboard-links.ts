@@ -16,6 +16,7 @@ export const dashboardLinks = {
   customer: [
     ["/dashboard/customer", "Overview"],
     ["/dashboard/customer/orders", "My Orders"],
+    ["/dashboard/customer/wishlist", "Wishlist"],
     ["/dashboard/profile", "Profile Settings"],
   ],
 };

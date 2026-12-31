@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PizzaHub
 
-## Getting Started
+Pizza ordering and delivery platform. Customers browse local pizza shops and order, vendors manage menus and orders, admins moderate users, items and payments.
 
-First, run the development server:
+- Live site: https://pizzahub-client-ruddy.vercel.app
+- Client repo: https://github.com/Maruf-183/pizzahub-client
+- Server repo: https://github.com/Maruf-183/pizzahub-server
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
+Email and Google sign in, role based dashboards with charts, menu moderation, search, filter and price sorting, order workflow with status timeline, Stripe Premium subscription, reviews and ratings, wishlist, email notifications, dark mode.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Stack
+next, react, typescript, tailwindcss, shadcn/ui, motion, better-auth, @better-auth/mongo-adapter, mongodb, next-themes, lucide-react, sonner, @vercel/functions
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run locally
+    npm install
+    npm run dev
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run the server repo on port 5000 at the same time.
 
-## Learn More
+## Environment variables
+MONGODB_URI, BETTER_AUTH_SECRET, BETTER_AUTH_URL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, API_URL
 
-To learn more about Next.js, take a look at the following resources:
+## Challenges
+**Search and sorting:** the Browse Menu sends `search`, `category`, `location`, `minPrice`, `maxPrice` and `sort` (`newest`, `price_asc`, `price_desc`) to `GET /api/menu`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**JWT flow:** Better Auth issues a JWT, the client sends it as a Bearer token through the `/backend` proxy, and Express middleware verifies it with the JWKS endpoint before checking the role.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Design:** warm pizza theme, consistent headings and buttons, equal height cards, skeleton, empty and error states, responsive layout and dark mode.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Testing payments
+Card 4242 4242 4242 4242, any future expiry, any CVC.

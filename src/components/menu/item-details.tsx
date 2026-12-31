@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { OrderForm } from "@/components/orders/order-form";
+import { Reviews } from "@/components/engage/reviews";
 import { api } from "@/lib/api";
 import { btnPrimary } from "@/lib/styles";
 import type { PublicItem } from "./menu-card";
@@ -27,6 +28,7 @@ export function ItemDetails({ id }: { id: string }) {
   if (!item) return <div className="h-96 animate-pulse rounded-xl bg-muted" />;
 
   return (
+    <>
     <div className="grid gap-8 md:grid-cols-2">
       <div>
         <img src={item.images[active]} alt={item.itemName} className="aspect-4/3 w-full rounded-xl object-cover" />
@@ -52,5 +54,7 @@ export function ItemDetails({ id }: { id: string }) {
         <p className="leading-relaxed">{item.description}</p><OrderForm itemId={item._id} />
       </div>
     </div>
+    <Reviews itemId={id} />
+    </>
   );
 }
